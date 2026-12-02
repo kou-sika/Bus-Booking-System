@@ -1,0 +1,56 @@
+/* Landing page only. Every rule is scoped to the landing page. */
+main:has(> .lp) { max-width: none; padding: 0; }
+.lp { --lp-ink: #12304a; --lp-orange: #fbb21f; background: #d9ecf6; overflow: hidden; }
+.lp h1, .lp h2, .lp h3 { color: var(--lp-ink); }
+.lp-wrap { width: min(1100px, 100% - 32px); margin-inline: auto; }
+
+.lp-hero { position: relative; min-height: clamp(600px, 44vw, 820px); background: #a9d3e8; }
+.lp-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.lp-hero-text { position: relative; padding-top: 72px; }
+.lp-hero h1 { font-size: clamp(36px, 5vw, 58px); line-height: 1.1; max-width: 9.5em; margin: 0 0 14px; }
+.lp-hero p { font-size: 18px; font-weight: 600; max-width: 22em; margin: 0 0 26px; color: var(--lp-ink); }
+.lp .lp-pill { background: var(--lp-orange); border-color: var(--lp-orange); color: var(--lp-ink); border-radius: 99px; padding: 13px 30px; }
+.lp .lp-pill:hover { background: #ffc54d; border-color: #ffc54d; }
+.lp .lp-light { background: #fff; border-color: #fff; }
+.lp .lp-light:hover { background: #eaf5fb; border-color: #eaf5fb; }
+
+.lp-panel { position: relative; margin-top: -90px; background: #fff; border-radius: 36px; padding: 40px 36px; box-shadow: 0 20px 50px rgba(18, 48, 74, .18); }
+.lp-panel::before { content: ''; position: absolute; left: 50%; top: -23px; width: 150px; height: 24px; transform: translateX(-50%); background: #fff; clip-path: path('M0 24C35 24 35 0 75 0S115 24 150 24Z'); }
+.lp-panel h2 { font-size: 28px; line-height: 1.2; margin: 0 0 18px; }
+.lp-panel h3 { font-size: 16px; margin: 0 0 2px; }
+.lp-panel p { margin: 0; font-size: 14px; color: #4a627a; }
+.lp-panel em { font-style: normal; color: #d98200; }
+
+.lp-showcase { display: grid; grid-template-columns: 1.55fr 1fr; gap: 28px; align-items: center; }
+.lp-bus { width: 100%; height: auto; display: block; }
+.lp-features { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.lp-features li { display: flex; gap: 12px; align-items: flex-start; }
+.lp-icon { flex: none; width: 46px; height: 46px; border-radius: 50%; background: #fff3d8; display: grid; place-items: center; font-size: 21px; }
+
+.lp-steps { display: grid; grid-template-columns: 1.1fr repeat(3, 1fr); gap: 24px; align-items: start; margin: 36px 0; padding: 32px 0; border-block: 1px solid #d5e4ee; }
+.lp-steps h2 { margin: 0; }
+.lp-step h3 { margin: 12px 0 4px; }
+
+.lp-routes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.lp .lp-route { display: flex; flex-direction: column; padding: 0; overflow: hidden; background: #fff; color: var(--lp-ink); border: 1px solid #d5e4ee; border-radius: 18px; text-align: left; transition: transform .15s, box-shadow .15s; }
+.lp .lp-route:hover { background: #fff; border-color: var(--lp-orange); transform: translateY(-4px); box-shadow: 0 12px 24px rgba(18, 48, 74, .16); }
+.lp-route svg { display: block; width: 100%; aspect-ratio: 2 / 1; }
+.lp-route span { display: grid; gap: 4px; padding: 12px 14px 14px; font-size: 14px; }
+.lp-route small { color: #a96100; font-weight: 700; }
+
+.lp-foot { text-align: center; background: var(--lp-ink); color: #fff; font-size: 14px; font-weight: 600; padding: 56px 16px 22px; margin-top: -34px; }
+
+@media (max-width: 900px) {
+  .lp-showcase { grid-template-columns: 1fr; }
+  .lp-steps { grid-template-columns: repeat(3, 1fr); }
+  .lp-steps h2 { grid-column: 1 / -1; }
+  .lp-routes { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  /* Text sits above the artwork so the bus stays clear of it. */
+  .lp-hero { display: flex; flex-direction: column; min-height: 0; }
+  .lp-hero-text { padding: 32px 0 0; }
+  .lp-scene { position: static; order: 2; width: 170%; height: 360px; margin: 8px 0 0 -70%; }
+  .lp-panel { margin-top: -40px; padding: 28px 18px; border-radius: 26px; }
+  .lp-steps, .lp-routes { grid-template-columns: 1fr; }
+}

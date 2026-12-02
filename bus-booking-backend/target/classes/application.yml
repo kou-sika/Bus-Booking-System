@@ -1,0 +1,77 @@
+# Default profile = local development (H2 file database, mock payment, mock WhatsApp).
+
+# Default profile = local development (H2 file database, mock payment, mock WhatsApp).
+
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/busdb
+    username: sa
+    password: ""
+    hikari:
+      transaction-isolation: TRANSACTION_READ_COMMITTED
+
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+
+app:
+  zone: Asia/Kolkata
+  secret: ${APP_SECRET:dev-only-secret-change-me-before-deploying-1234567890}
+  token-hours: 12
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173}
+  seed: true
+  seed-password: ${SEED_PASSWORD:Pass@123}
+
+  booking:
+    hold-minutes: 10
+    max-seats: 6
+    max-pending: 2
+
+  ticket:
+    # How early before departure boarding is allowed.
+    boarding-window-hours: 240
+
+  payment:
+    mode: ${PAYMENT_MODE:mock}
+    razorpay:
+      key-id: ${RAZORPAY_KEY_ID:}
+      key-secret: ${RAZORPAY_KEY_SECRET:}
+      webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:}
+
+  whatsapp:
+    enabled: ${WHATSAPP_ENABLED:false}
+    api-version: ${WHATSAPP_API_VERSION:v21.0}
+    phone-number-id: ${WHATSAPP_PHONE_NUMBER_ID:}
+    access-token: ${WHATSAPP_ACCESS_TOKEN:}
+    template-name: ${WHATSAPP_TEMPLATE:bus_ticket}
+    template-language: ${WHATSAPP_TEMPLATE_LANG:en}
+    default-country-code: "91"
+
+---
+# Optional MySQL profile (activate only when needed)
+
+spring:
+  config:
+    activate:
+      on-profile: mysql
+
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/busdb?createDatabaseIfNotExist=true}
+    username: ${DB_USER:root}
+    password: ${DB_PASSWORD}
+
+app:
+  secret: ${APP_SECRET}
+  seed: ${APP_SEED:false}
+  seed-password: ${SEED_PASSWORD}
+  ticket:
+    boarding-window-hours: 6
